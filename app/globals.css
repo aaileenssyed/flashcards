@@ -1,0 +1,209 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f6f1ea;
+  color: #191714;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+.shell {
+  min-height: 100vh;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.addButton {
+  position: fixed;
+  top: 22px;
+  right: 22px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid #191714;
+  background: #191714;
+  color: white;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+.hero {
+  text-align: center;
+  max-width: 680px;
+  margin-bottom: 26px;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 12px;
+  margin: 0 0 10px;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(34px, 6vw, 58px);
+  line-height: 0.95;
+}
+
+.subtext {
+  margin: 14px 0 0;
+  color: #5f5850;
+}
+
+.studyArea {
+  width: min(92vw, 560px);
+}
+
+.metaRow {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  color: #5f5850;
+  font-size: 14px;
+}
+
+.card {
+  width: 100%;
+  min-height: 310px;
+  border: 2px solid #191714;
+  border-radius: 28px;
+  background: #fffaf2;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 10px 10px 0 #191714;
+}
+
+.card.flipped {
+  background: #ffffff;
+}
+
+.cardHint,
+.tapHint {
+  color: #7b7369;
+  font-size: 13px;
+}
+
+.cardText {
+  display: block;
+  font-size: clamp(24px, 5vw, 36px);
+  line-height: 1.15;
+  font-weight: 700;
+}
+
+.card.flipped .cardText {
+  font-size: clamp(20px, 4vw, 28px);
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.actions button,
+.saveButton {
+  flex: 1;
+  border: 1px solid #191714;
+  background: #191714;
+  color: white;
+  border-radius: 999px;
+  padding: 12px 16px;
+  cursor: pointer;
+}
+
+.status {
+  text-align: center;
+  color: #5f5850;
+  margin-top: 18px;
+}
+
+.error {
+  color: #8d1f1f;
+}
+
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(25, 23, 20, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.modal {
+  width: min(94vw, 520px);
+  background: #fffaf2;
+  border: 2px solid #191714;
+  border-radius: 24px;
+  padding: 22px;
+  box-shadow: 10px 10px 0 #191714;
+}
+
+.modalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.modalHeader h2 {
+  margin: 0;
+}
+
+.modalHeader button {
+  background: transparent;
+  border: none;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+label {
+  display: block;
+  margin-top: 14px;
+  font-weight: 700;
+}
+
+input,
+textarea {
+  width: 100%;
+  margin-top: 6px;
+  border: 1px solid #c9bfb2;
+  border-radius: 14px;
+  padding: 12px;
+  background: white;
+}
+
+textarea {
+  min-height: 88px;
+  resize: vertical;
+}
+
+.saveButton {
+  width: 100%;
+  margin-top: 18px;
+}
+
+@media (max-width: 520px) {
+  .actions {
+    flex-direction: column;
+  }
+}
