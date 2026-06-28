@@ -77,7 +77,8 @@ h1 {
 
 .card {
   width: 100%;
-  min-height: 310px;
+  min-height: 380px;
+  max-height: 68vh;
   border: 2px solid #191714;
   border-radius: 28px;
   background: #fffaf2;
@@ -102,14 +103,40 @@ h1 {
 
 .cardText {
   display: block;
+  width: 100%;
+  overflow-y: auto;
+  padding-right: 8px;
+}
+
+.frontText {
   font-size: clamp(24px, 5vw, 36px);
   line-height: 1.15;
   font-weight: 700;
 }
 
-.card.flipped .cardText {
-  font-size: clamp(20px, 4vw, 28px);
-  font-weight: 600;
+.backText {
+  max-height: 52vh;
+  font-size: clamp(16px, 2.7vw, 20px);
+  line-height: 1.55;
+  font-weight: 500;
+}
+
+.textBlock {
+  margin-bottom: 16px;
+}
+
+.textBlock:last-child {
+  margin-bottom: 0;
+}
+
+.sectionLabel {
+  display: inline-block;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.textLine {
+  font-weight: 500;
 }
 
 .actions {

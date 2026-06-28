@@ -26,6 +26,80 @@ const FALLBACK_CARDS = [
   }
 ];
 
+const SECTION_LABELS = [
+  'Simple meaning:',
+  'Easy analogy:',
+  'Technical example:',
+  'Example:',
+  'Practical example:',
+  'What it looks at:',
+  'When to use:',
+  'Why it matters:',
+  'Do not confuse with:',
+  'Common confusion:',
+  'Easy memory:',
+  'Order / flow:',
+  'Scenario:',
+  'Answer:',
+  'Key idea:',
+  'Full form:',
+  'Full forms:',
+  'Full form(s):'
+];
+
+function escapeRegex(text) {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function makeReadableBackText(text = '') {
+  let output = String(text).replace(/\r\n/g, '\n').trim();
+
+  // Add spacing before section labels like "Easy analogy:" and "Full form:"
+  SECTION_LABELS.forEach((label) => {
+    const pattern = new RegExp(`\\s*${escapeRegex(label)}`, 'g');
+    output = output.replace(pattern, `\n\n${label}`);
+  });
+
+  // Remove extra blank space at the start
+  output = output.replace(/^\n+/, '');
+
+  // Make numbered flow lists easier to read:
+  // "1. Physical 2. Data Link 3. Network" becomes separate lines.
+  output = output.replace(/\s+(\d+\.\s)/g, '\n$1');
+
+  // Clean up too many blank lines
+  output = output.replace(/\n{3,}/g, '\n\n');
+
+  return output;
+}
+
+function renderCardText(text, isBack) {
+  const readableText = isBack ? makeReadableBackText(text) : String(text || '');
+
+  return readableText.split(/\n{2,}/).map((block, blockIndex) => {
+    const lines = block.split('\n');
+
+    return (
+      <div className="textBlock" key={blockIndex}>
+        {lines.map((line, lineIndex) => {
+          const trimmed = line.trim();
+          const isSectionLabel = SECTION_LABELS.includes(trimmed);
+
+          return (
+            <span
+              key={lineIndex}
+              className={isSectionLabel ? 'sectionLabel' : 'textLine'}
+            >
+              {trimmed}
+              {lineIndex < lines.length - 1 && <br />}
+            </span>
+          );
+        })}
+      </div>
+    );
+  });
+}
+
 export default function Home() {
   const [cards, setCards] = useState(FALLBACK_CARDS);
   const [index, setIndex] = useState(0);
@@ -116,7 +190,9 @@ export default function Home() {
 
         <button className={`card ${flipped ? 'flipped' : ''}`} onClick={() => setFlipped(!flipped)}>
           <span className="cardHint">{flipped ? 'Back' : 'Front'}</span>
-          <span className="cardText">{flipped ? current.back : current.front}</span>
+          <div className={`cardText ${flipped ? 'backText' : 'frontText'}`}>
+             {renderCardText(flipped ? current.back : current.front, flipped)}
+          </div>
           <span className="tapHint">tap to flip</span>
         </button>
 
